@@ -1,0 +1,521 @@
+/* ==========================================================================
+   Goal Predictor Page Styles (SkillSphere)
+   Scoped to .goal-predictor-container
+   ========================================================================== */
+
+.goal-predictor-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.predictor-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* --------------------------------------------------------------------------
+   Card Headers & Sections
+   -------------------------------------------------------------------------- */
+
+.predictor-card-header {
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+
+.predictor-card-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: var(--text);
+}
+
+.predictor-card-header p {
+  font-size: 13px;
+  color: var(--muted-text);
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Form Styles
+   -------------------------------------------------------------------------- */
+
+.predictor-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.predictor-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.predictor-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.predictor-field-full {
+  grid-column: 1 / -1;
+}
+
+.predictor-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.predictor-range-hint {
+  font-size: 11px;
+  color: var(--muted-text);
+  font-weight: normal;
+}
+
+.predictor-input,
+.predictor-select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    color 0.15s ease;
+}
+
+.predictor-input:focus,
+.predictor-select:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.predictor-input.has-error,
+.predictor-select.has-error {
+  border-color: #ef4444;
+  background-color: #fffaf0;
+}
+
+.dark .predictor-input.has-error,
+.dark .predictor-select.has-error,
+body.dark .predictor-input.has-error,
+body.dark .predictor-select.has-error {
+  background-color: #1f0d0d;
+}
+
+.predictor-field-error {
+  font-size: 12px;
+  color: #dc2626;
+  margin: 2px 0 0;
+}
+
+/* --------------------------------------------------------------------------
+   Milestone Progress Section
+   -------------------------------------------------------------------------- */
+
+.milestone-preview {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.milestone-preview-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.milestone-preview-title {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.milestone-preview-percent {
+  font-weight: 700;
+  color: var(--blue);
+  font-size: 14px;
+}
+
+.milestone-progress-bar {
+  width: 100%;
+  height: 7px;
+  background: var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.milestone-progress-fill {
+  height: 100%;
+  background: var(--blue);
+  border-radius: 6px;
+  transition: width 0.25s ease;
+}
+
+.milestone-preview-caption {
+  font-size: 12px;
+  color: var(--muted-text);
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Submit Button
+   -------------------------------------------------------------------------- */
+
+.predictor-submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--blue);
+  background: var(--blue);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.predictor-submit-btn:hover:not(:disabled) {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+  transform: translateY(-1px);
+}
+
+.predictor-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   Right Card States (Empty, Loading, Error, Result)
+   -------------------------------------------------------------------------- */
+
+.predictor-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 24px;
+  min-height: 380px;
+}
+
+.predictor-empty-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: #dbeafe;
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.dark .predictor-empty-icon,
+body.dark .predictor-empty-icon {
+  background: rgba(37, 99, 235, 0.16);
+  border: 1px solid rgba(37, 99, 235, 0.35);
+  color: #60a5fa;
+}
+
+.predictor-empty-state h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  color: var(--text);
+}
+
+.predictor-empty-state p {
+  font-size: 13px;
+  color: var(--muted-text);
+  max-width: 320px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+.predictor-loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 24px;
+  min-height: 380px;
+}
+
+.predictor-loading-spinner {
+  color: var(--blue);
+  margin-bottom: 14px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.predictor-loading-state p {
+  font-size: 14px;
+  color: var(--muted-text);
+  margin: 0;
+}
+
+.predictor-error-alert {
+  background: #fef2f2;
+  border: 1px solid #fee2e2;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #991b1b;
+}
+
+.dark .predictor-error-alert,
+body.dark .predictor-error-alert {
+  background: #1f0d0d;
+  border-color: #7f1d1d;
+  color: #fca5a5;
+}
+
+.predictor-error-alert h4 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.predictor-error-alert p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+   Prediction Results Content
+   -------------------------------------------------------------------------- */
+
+.result-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.result-primary-metric {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.result-metric-label {
+  font-size: 13px;
+  color: var(--muted-text);
+  margin: 0 0 4px;
+}
+
+.result-metric-value {
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--blue);
+  line-height: 1;
+  margin: 0;
+}
+
+.result-badge-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.likelihood-badge {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.likelihood-high {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.likelihood-medium {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+.likelihood-low {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.dark .likelihood-high {
+  background: rgba(22, 163, 74, 0.16);
+  color: #4ade80;
+  border-color: rgba(22, 163, 74, 0.4);
+}
+
+.dark .likelihood-medium {
+  background: rgba(217, 119, 6, 0.16);
+  color: #fbbf24;
+  border-color: rgba(217, 119, 6, 0.4);
+}
+
+.dark .likelihood-low {
+  background: rgba(220, 38, 38, 0.16);
+  color: #f87171;
+  border-color: rgba(220, 38, 38, 0.4);
+}
+
+.result-stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.result-stat-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.result-stat-label {
+  font-size: 12px;
+  color: var(--muted-text);
+  margin: 0 0 4px;
+}
+
+.result-stat-val {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.result-class-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.result-class-success {
+  color: #15803d;
+}
+
+.result-class-warning {
+  color: #b45309;
+}
+
+.dark .result-class-success {
+  color: #4ade80;
+}
+
+.dark .result-class-warning {
+  color: #fbbf24;
+}
+
+.result-interpretation {
+  background: var(--bg);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 14px;
+}
+
+.result-interpretation p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
+  margin: 0;
+}
+
+.result-note-box {
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.result-note-box p {
+  font-size: 12px;
+  color: var(--muted-text);
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .predictor-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 580px) {
+  .predictor-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .result-stats-row {
+    grid-template-columns: 1fr;
+  }
+
+  .result-primary-metric {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .result-badge-col {
+    align-items: flex-start;
+  }
+}
